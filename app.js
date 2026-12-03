@@ -42,8 +42,14 @@
     filters: document.getElementById("filters"),
     back: document.getElementById("back-categories"),
     categoryHeading: document.getElementById("category-heading"),
-    categorySub: document.getElementById("category-sub")
+    categorySub: document.getElementById("category-sub"),
+    sizeGuide: document.getElementById("size-guide"),
+    sizeGuideZoom: document.getElementById("size-guide-zoom"),
+    sizeGuideStage: document.getElementById("size-guide-stage"),
+    sizeGuideHint: document.getElementById("size-guide-hint")
   };
+
+  const SIZE_GUIDE_ALT = "Bouquet Size Guide. Illustrated figures holding Mini (S), Medium (M), Large (L), and Extra Large (XL) bouquets.";
 
   let currentId = null;
   let lastFocus = null;
@@ -289,6 +295,11 @@
 
   function renderCategories() {
     const fragment = document.createDocumentFragment();
+    fragment.append(el("button", {
+      type: "button",
+      class: "size-guide-open",
+      onClick: function () { openSizeGuide(false); }
+    }, ["Size Guide"]));
     CATEGORIES.forEach(function (cat) {
       const products = state.data.products.filter(function (product) {
         return shopCategory(product) === cat.id;
@@ -482,6 +493,19 @@
         "This bouquet is " + product.size + ". The size guide does not assign it a letter."
       ]));
     }
+    guideEl.append(el("button", {
+      type: "button",
+      class: "guide__figure",
+      "aria-label": "Zoom the bouquet size guide",
+      onClick: function () { openSizeGuide(true); }
+    }, [
+      el("img", {
+        src: "assets/size-guide.png",
+        alt: SIZE_GUIDE_ALT,
+        width: "1400",
+        height: "1153"
+      })
+    ]));
     const list = el("ol", { class: "guide__list" });
     (guide.sizes || []).forEach(function (size) {
       const item = el("li", { class: "guide__item" }, [
@@ -692,6 +716,40 @@
     syncFromHash();
   }
 
+  function setSizeGuideZoom(zoomed) {
+    els.sizeGuideZoom.setAttribute("aria-pressed", zoomed ? "true" : "false");
+    els.sizeGuideHint.textContent = zoomed
+      ? "Tap the picture to fit the screen."
+      : "Tap the picture to zoom.";
+    els.sizeGuideStage.scrollTop = 0;
+    els.sizeGuideStage.scrollLeft = 0;
+  }
+
+  function openSizeGuide(zoomed) {
+    setSizeGuideZoom(zoomed);
+    if (typeof els.sizeGuide.showModal === "function") {
+      try {
+        if (!els.sizeGuide.open) els.sizeGuide.showModal();
+        const close = els.sizeGuide.querySelector("[data-close-size-guide]");
+        if (close) close.focus();
+        return;
+      } catch (error) {
+        /* Older in-app browsers can reject showModal. */
+      }
+    }
+    els.sizeGuide.setAttribute("open", "");
+    els.sizeGuide.classList.add("is-fallback");
+  }
+
+  function closeSizeGuide() {
+    if (els.sizeGuide.open && typeof els.sizeGuide.close === "function" && !els.sizeGuide.classList.contains("is-fallback")) {
+      els.sizeGuide.close();
+    }
+    els.sizeGuide.removeAttribute("open");
+    els.sizeGuide.classList.remove("is-fallback");
+    setSizeGuideZoom(false);
+  }
+
   function fail() {
     els.categories.hidden = false;
     els.catalogueView.hidden = true;
@@ -720,6 +778,18 @@
   els.sheet.addEventListener("cancel", function (event) {
     event.preventDefault();
     requestClose();
+  });
+
+  els.sizeGuide.querySelector("[data-close-size-guide]").addEventListener("click", closeSizeGuide);
+  els.sizeGuide.addEventListener("click", function (event) {
+    if (event.target === els.sizeGuide) closeSizeGuide();
+  });
+  els.sizeGuide.addEventListener("cancel", function (event) {
+    event.preventDefault();
+    closeSizeGuide();
+  });
+  els.sizeGuideZoom.addEventListener("click", function () {
+    setSizeGuideZoom(els.sizeGuideZoom.getAttribute("aria-pressed") !== "true");
   });
 
   fetch("catalogue.json")
