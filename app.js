@@ -2,9 +2,15 @@
   "use strict";
 
   const SIZE_ORDER = ["Mini", "Medium", "Semi-Large", "Large", "Extra Large"];
+  const CATEGORIES = [
+    { id: "regular", title: "Regular Bouquets", subtitle: "with plastic wrapper" },
+    { id: "thumbelina", title: "Thumbelina Bouquets", subtitle: "with burlap wrapper" },
+    { id: "basket", title: "Flower Baskets", subtitle: "" }
+  ];
 
   const state = {
     data: null,
+    category: "",
     size: "all",
     sort: "catalogue",
     prices: [],
@@ -29,7 +35,14 @@
     backdrop: document.getElementById("backdrop"),
     wrapper: document.getElementById("wrapper"),
     sizeLine: document.getElementById("size-line"),
-    lede: document.getElementById("shop-lede")
+    lede: document.getElementById("shop-lede"),
+    categories: document.getElementById("categories"),
+    catalogueView: document.getElementById("catalogue-view"),
+    categoryBar: document.getElementById("category-bar"),
+    filters: document.getElementById("filters"),
+    back: document.getElementById("back-categories"),
+    categoryHeading: document.getElementById("category-heading"),
+    categorySub: document.getElementById("category-sub")
   };
 
   let currentId = null;
@@ -90,6 +103,35 @@
     return code ? size + " · " + code : size;
   }
 
+  // Thumbelina is the burlap wrap, Regular is a plastic/regular wrap, and baskets are arrangements in a basket.
+  // When a name and its wrapper disagree, the wrapper decides the category.
+  function shopCategory(product) {
+    const text = [product.name, product.style, product.description].join(" ").toLowerCase();
+    if (text.indexOf("basket") !== -1) return "basket";
+    if (text.indexOf("burlap") !== -1) return "thumbelina";
+    if (text.indexOf("plastic") !== -1 || text.indexOf("regular wrapper") !== -1) return "regular";
+    if (text.indexOf("thumbelina") !== -1) return "thumbelina";
+    return "regular";
+  }
+
+  function categoryMeta(id) {
+    return CATEGORIES.find(function (item) { return item.id === id; }) || null;
+  }
+
+  function categoryFromLocation() {
+    const id = new URLSearchParams(location.search).get("category");
+    return categoryMeta(id) ? id : "";
+  }
+
+  function productsInCategory() {
+    if (!state.data || !state.category) return [];
+    return state.data.products.filter(function (product) {
+      return shopCategory(product) === state.category &&
+        typeof product.price_php === "number" &&
+        Number.isFinite(product.price_php);
+    });
+  }
+
   function filtersActive() {
     const fullPrice = state.minIndex === 0 && state.maxIndex === state.prices.length - 1;
     return state.size !== "all" || !fullPrice;
@@ -104,9 +146,7 @@
   }
 
   function visibleProducts() {
-    const products = state.data.products.filter(function (product) {
-      return typeof product.price_php === "number" && Number.isFinite(product.price_php);
-    });
+    const products = productsInCategory();
     const indexed = products.map(function (product, index) {
       return { product: product, index: index };
     }).filter(function (entry) {
@@ -129,6 +169,7 @@
   }
 
   function paintRange() {
+    if (!state.prices.length || els.filters.hidden) return;
     const min = Number(els.min.value);
     const max = Number(els.max.value);
     const lo = Number(els.min.min);
@@ -172,7 +213,7 @@
 
   function renderChips() {
     const sizes = [];
-    state.data.products.forEach(function (product) {
+    productsInCategory().forEach(function (product) {
       if (product.size && sizes.indexOf(product.size) === -1) sizes.push(product.size);
     });
     sizes.sort(function (a, b) {
@@ -237,21 +278,116 @@
   function renderEmpty() {
     const mark = document.querySelector(".mark");
     const icon = mark ? mark.cloneNode(true) : el("span");
-    const button = el("button", { type: "button", onClick: resetFilters }, ["Show all flowers"]);
+    const button = el("button", { type: "button", onClick: resetFilters }, ["Show all in this category"]);
     return el("div", { class: "empty" }, [
       icon,
       el("h2", { class: "empty__title" }, ["Nothing matches"]),
-      el("p", {}, ["No fresh flowers in this size and price. Clear the filters to see the full catalogue."]),
+      el("p", {}, ["No fresh flowers in this size and price. Clear the filters to see everything in this category."]),
       button
     ]);
   }
 
+  function renderCategories() {
+    const fragment = document.createDocumentFragment();
+    CATEGORIES.forEach(function (cat) {
+      const products = state.data.products.filter(function (product) {
+        return shopCategory(product) === cat.id;
+      });
+      const frame = el("span", { class: "category-card__frame" });
+      if (products.length) {
+        const photo = el("img", {
+          class: "category-card__photo",
+          alt: "",
+          src: imageFor(products[0]),
+          width: "900",
+          height: "675"
+        });
+        photo.addEventListener("error", function () { photo.remove(); });
+        frame.append(photo);
+      }
+      const bodyChildren = [el("span", { class: "category-card__title" }, [cat.title])];
+      if (cat.subtitle) {
+        bodyChildren.push(el("span", { class: "category-card__subtitle" }, [cat.subtitle]));
+      }
+      if (!products.length) {
+        bodyChildren.push(el("span", { class: "category-card__soon" }, ["Coming soon"]));
+      }
+      const body = el("span", { class: "category-card__body" }, bodyChildren);
+      if (!products.length) {
+        fragment.append(el("article", { class: "category-card category-card--soon" }, [frame, body]));
+        return;
+      }
+      fragment.append(el("button", {
+        type: "button",
+        class: "category-card",
+        "data-category": cat.id,
+        onClick: function () { enterCategory(cat.id); }
+      }, [frame, body]));
+    });
+    els.categories.replaceChildren(fragment);
+  }
+
+  function enterCategory(id) {
+    state.category = id;
+    state.size = "all";
+    setupPrices(productsInCategory());
+    renderKey = "";
+    history.pushState({ category: id }, "", location.pathname + "?category=" + id);
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function showCategoryPicker() {
+    if (currentId || els.sheet.open || els.sheet.classList.contains("is-fallback")) {
+      currentId = null;
+      hideSheet();
+    }
+    state.category = "";
+    state.size = "all";
+    renderKey = "";
+    history.pushState({ category: null }, "", location.pathname);
+    render();
+    window.scrollTo(0, 0);
+  }
+
   function render() {
+    const picking = !state.category;
+    els.categories.hidden = !picking;
+    els.categoryBar.hidden = picking;
+    els.filters.hidden = picking;
+    els.catalogueView.hidden = picking;
+    if (picking) {
+      renderCategories();
+      return;
+    }
+
+    const meta = categoryMeta(state.category);
+    els.categoryHeading.textContent = meta ? meta.title : "";
+    if (meta && meta.subtitle) {
+      els.categorySub.hidden = false;
+      els.categorySub.textContent = meta.subtitle;
+    } else {
+      els.categorySub.hidden = true;
+      els.categorySub.textContent = "";
+    }
+
+    if (!productsInCategory().length) {
+      els.filters.hidden = true;
+      els.clear.hidden = true;
+      els.count.textContent = "Coming soon";
+      renderKey = state.category + "|soon";
+      els.grid.replaceChildren(el("div", { class: "empty" }, [
+        el("h2", { class: "empty__title" }, ["Coming soon"]),
+        el("p", {}, ["Bouquets in this category are not listed yet."])
+      ]));
+      return;
+    }
+
     const list = visibleProducts();
-    const key = state.size + "|" + state.minIndex + "|" + state.maxIndex + "|" + state.sort + "|" +
+    const key = state.category + "|" + state.size + "|" + state.minIndex + "|" + state.maxIndex + "|" + state.sort + "|" +
       list.map(function (product) { return product.id; }).join(",");
     els.clear.hidden = !filtersActive();
-    const total = state.data.products.length;
+    const total = productsInCategory().length;
     if (list.length === total && !filtersActive()) {
       els.count.textContent = total + " fresh flowers";
     } else if (list.length === 0) {
@@ -261,6 +397,7 @@
     }
     renderChips();
     paintRange();
+    requestAnimationFrame(paintRange);
 
     if (key === renderKey && els.grid.childElementCount) return;
     renderKey = key;
@@ -420,8 +557,10 @@
 
   function openProduct(id) {
     showProduct(id);
-    const next = "#" + id;
-    if (location.hash !== next) history.pushState({ productId: id }, "", next);
+    const next = location.pathname + location.search + "#" + id;
+    if (location.pathname + location.search + location.hash !== next) {
+      history.pushState({ productId: id, category: state.category || null }, "", next);
+    }
   }
 
   function requestClose() {
@@ -459,9 +598,9 @@
     render();
   }
 
-  function setupPrices() {
+  function setupPrices(products) {
     const unique = [];
-    state.data.products.forEach(function (product) {
+    products.forEach(function (product) {
       if (typeof product.price_php !== "number") return;
       if (unique.indexOf(product.price_php) === -1) unique.push(product.price_php);
     });
@@ -502,7 +641,24 @@
         document.getElementById("footer-location").textContent = data.shop.location;
       }
     }
-    setupPrices();
+    state.category = categoryFromLocation();
+    if (!state.category) {
+      const id = hashId();
+      if (id) {
+        const product = data.products.find(function (item) { return item.id === id; });
+        if (product) state.category = shopCategory(product);
+      }
+    }
+    if (state.category) {
+      setupPrices(productsInCategory());
+      if (!categoryFromLocation()) {
+        history.replaceState(
+          { category: state.category },
+          "",
+          location.pathname + "?category=" + state.category + location.hash
+        );
+      }
+    }
     renderSizeLine();
     renderWrapper();
     render();
@@ -510,8 +666,28 @@
     if (hashId()) syncFromHash();
   }
 
+  function syncFromLocation() {
+    let cat = categoryFromLocation();
+    const id = hashId();
+    if (!cat && id && state.data) {
+      const product = state.data.products.find(function (item) { return item.id === id; });
+      if (product) cat = shopCategory(product);
+    }
+    if (cat !== state.category) {
+      state.category = cat;
+      state.size = "all";
+      if (cat) setupPrices(productsInCategory());
+      renderKey = "";
+    }
+    render();
+    syncFromHash();
+  }
+
   function fail() {
-    els.count.textContent = "The catalogue could not be loaded. Please refresh the page.";
+    els.categories.hidden = false;
+    els.catalogueView.hidden = true;
+    els.filters.hidden = true;
+    els.categories.replaceChildren(el("p", {}, ["The catalogue could not be loaded. Please refresh the page."]));
   }
 
   els.min.addEventListener("input", onMinInput);
@@ -522,9 +698,10 @@
     render();
   });
   els.clear.addEventListener("click", resetFilters);
+  els.back.addEventListener("click", showCategoryPicker);
   window.addEventListener("resize", paintRange);
-  window.addEventListener("popstate", syncFromHash);
-  window.addEventListener("hashchange", syncFromHash);
+  window.addEventListener("popstate", syncFromLocation);
+  window.addEventListener("hashchange", syncFromLocation);
 
   els.sheet.querySelector(".sheet__close").addEventListener("click", requestClose);
   els.sheet.addEventListener("click", function (event) {
