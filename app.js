@@ -798,6 +798,12 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
 
   function init(data) {
     state.data = data;
+    if (document.body.getAttribute("data-page") === "checkout") {
+      renderCart();
+      if (els.orderForm && els.sendPanel.hidden) renderOrderPreview();
+      if (location.hash === "#order") document.getElementById("order").scrollIntoView();
+      return;
+    }
     if (data.shop) {
       if (data.shop.name) {
         document.getElementById("shop-name").textContent = data.shop.name;
@@ -906,9 +912,8 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   function saveCart() {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     renderCartCount();
-    if (els.cart.open || els.cart.classList.contains("is-fallback")) renderCart();
-    if (!els.sendPanel.hidden) return;
-    if (els.checkout.open || els.checkout.classList.contains("is-fallback")) renderOrderPreview();
+    if (els.cartItems) renderCart();
+    if (els.orderForm && els.sendPanel && els.sendPanel.hidden) renderOrderPreview();
   }
 
   function unitPrice(item) {
@@ -935,9 +940,11 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   }
 
   function renderCartCount() {
+    if (!els.cartCount || !els.cartToggle) return;
     const count = cartCount();
     els.cartCount.textContent = String(count);
-    els.cartToggle.setAttribute("aria-label", count ? "Open cart, " + count + (count === 1 ? " item" : " items") : "Open cart");
+    const label = count ? "View cart, " + count + (count === 1 ? " item" : " items") : "View cart";
+    els.cartToggle.setAttribute("aria-label", label);
   }
 
   function itemLine(item, price) {
@@ -1187,12 +1194,14 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   }
 
   function fail() {
+    if (!els.categories) return;
     els.categories.hidden = false;
     els.catalogueView.hidden = true;
     els.filters.hidden = true;
     els.categories.replaceChildren(el("p", {}, ["The catalogue could not be loaded. Please refresh the page."]));
   }
 
+  if (els.min) {
   els.min.addEventListener("input", onMinInput);
   els.max.addEventListener("input", onMaxInput);
   els.sort.addEventListener("change", function () {
@@ -1227,61 +1236,60 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   els.sizeGuideZoom.addEventListener("click", function () {
     setSizeGuideZoom(els.sizeGuideZoom.getAttribute("aria-pressed") !== "true");
   });
+  }
 
   loadCart();
-  els.cartToggle.addEventListener("click", openCart);
-  els.cart.querySelector("[data-close-cart]").addEventListener("click", function () { hideDialog(els.cart); });
-  els.cart.addEventListener("click", function (event) {
-    if (event.target === els.cart) hideDialog(els.cart);
-  });
-  els.cart.addEventListener("cancel", function (event) {
-    event.preventDefault();
-    hideDialog(els.cart);
-  });
-  els.cartCheckout.addEventListener("click", openCheckout);
-  els.checkout.querySelector("[data-close-checkout]").addEventListener("click", function () { hideDialog(els.checkout); });
-  els.checkout.addEventListener("click", function (event) {
-    if (event.target === els.checkout) hideDialog(els.checkout);
-  });
-  els.checkout.addEventListener("cancel", function (event) {
-    event.preventDefault();
-    hideDialog(els.checkout);
-  });
-  document.getElementById("checkout-back").addEventListener("click", function () {
-    hideDialog(els.checkout);
-    openCart();
-  });
-  document.getElementById("send-back").addEventListener("click", showOrderForm);
-  els.orderForm.addEventListener("change", function () {
-    syncDeliveryFields();
-    renderOrderPreview();
-  });
-  els.orderForm.addEventListener("input", renderOrderPreview);
-  els.orderForm.addEventListener("submit", function (event) {
-    event.preventDefault();
-    if (!cart.length) return;
-    if (els.orderForm.elements.meetup.value === "rider" && !oneLine(els.orderForm.elements.address.value)) {
-      els.deliveryFields.hidden = false;
-      els.orderForm.elements.address.required = true;
-      els.orderForm.elements.address.focus();
-      return;
+  if (els.orderForm) {
+    function showCheckoutStep() {
+      if (location.hash === "#send" && els.orderPlain.textContent) {
+        els.orderForm.hidden = true;
+        els.sendPanel.hidden = false;
+        return;
+      }
+      showOrderForm();
     }
-    els.orderPlain.textContent = buildOrderText();
-    els.orderForm.hidden = true;
-    els.sendPanel.hidden = false;
-    els.copyFallback.hidden = true;
-    renderSendActions();
-    els.checkout.querySelector(".checkout__scroll").scrollTop = 0;
-  });
-  document.getElementById("copy-order").addEventListener("click", function () {
-    const text = els.fallbackText.value;
-    copyOrder(text).then(function (ok) {
-      if (!ok) ok = legacyCopy(text);
-      if (!ok) return;
-      els.copyFallback.hidden = true;
-      finishSend(pendingChatUrl);
+    els.cartCheckout.addEventListener("click", function () {
+      if (!cart.length) return;
+      if (location.hash !== "#order") history.pushState({ step: "order" }, "", "#order");
+      document.getElementById("order").scrollIntoView({ block: "start" });
     });
-  });
+    document.getElementById("send-back").addEventListener("click", function () {
+      if (location.hash === "#send") history.back();
+      else showOrderForm();
+    });
+    els.orderForm.addEventListener("change", function () {
+      syncDeliveryFields();
+      renderOrderPreview();
+    });
+    els.orderForm.addEventListener("input", renderOrderPreview);
+    els.orderForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!cart.length) return;
+      if (els.orderForm.elements.meetup.value === "rider" && !oneLine(els.orderForm.elements.address.value)) {
+        els.deliveryFields.hidden = false;
+        els.orderForm.elements.address.required = true;
+        els.orderForm.elements.address.focus();
+        return;
+      }
+      els.orderPlain.textContent = buildOrderText();
+      els.orderForm.hidden = true;
+      els.sendPanel.hidden = false;
+      els.copyFallback.hidden = true;
+      renderSendActions();
+      if (location.hash !== "#send") history.pushState({ step: "send" }, "", "#send");
+      els.sendPanel.scrollIntoView({ block: "start" });
+    });
+    document.getElementById("copy-order").addEventListener("click", function () {
+      const text = els.fallbackText.value;
+      copyOrder(text).then(function (ok) {
+        if (!ok) ok = legacyCopy(text);
+        if (!ok) return;
+        els.copyFallback.hidden = true;
+        finishSend(pendingChatUrl);
+      });
+    });
+    window.addEventListener("hashchange", showCheckoutStep);
+  }
 
   fetch("catalogue.json")
     .then(function (response) {
