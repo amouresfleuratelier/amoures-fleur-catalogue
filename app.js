@@ -1135,13 +1135,6 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     toastTimer = window.setTimeout(function () { els.toast.hidden = true; }, 4200);
   }
 
-  function copyOrder(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
-    }
-    return Promise.resolve(false);
-  }
-
   function legacyCopy(text) {
     els.fallbackText.value = text;
     els.fallbackText.focus();
@@ -1158,9 +1151,55 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     if (!opened) window.location.href = url;
   }
 
+  function isMobileOS() {
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+  }
+
+  function inAppBrowser() {
+    const ua = navigator.userAgent || "";
+    return ua.indexOf("Instagram") !== -1 ||
+      ua.indexOf("FBAN") !== -1 ||
+      ua.indexOf("FBAV") !== -1 ||
+      ua.indexOf("FB_IAB") !== -1 ||
+      ua.indexOf("Messenger") !== -1;
+  }
+
+  function copyNow(text) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "0";
+    area.style.top = "0";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    return ok;
+  }
+
+  function goToChat(url) {
+    const messenger = url.indexOf("https://m.me/") === 0;
+    if (messenger && (isMobileOS() || inAppBrowser())) {
+      window.location.href = url;
+      return;
+    }
+    openChat(url);
+  }
+
   function finishSend(url) {
     showToast("Order copied! Just paste it in the chat and send 💐");
-    window.setTimeout(function () { openChat(url); }, 700);
+    goToChat(url);
   }
 
   function renderSendActions() {
@@ -1180,16 +1219,14 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   function beginSend(kind) {
     const text = els.orderPlain.textContent;
     pendingChatUrl = kind === "messenger" ? messengerLink(text) : instagramLink();
-    copyOrder(text).then(function (ok) {
-      if (!ok) ok = legacyCopy(text);
-      if (ok) {
-        els.copyFallback.hidden = true;
-        finishSend(pendingChatUrl);
-        return;
-      }
+    const copied = copyNow(text) || legacyCopy(text);
+    if (!copied) {
       els.copyFallback.hidden = false;
       els.fallbackText.value = text;
-    });
+      return;
+    }
+    els.copyFallback.hidden = true;
+    finishSend(pendingChatUrl);
   }
 
   function fail() {
@@ -1280,12 +1317,9 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     });
     document.getElementById("copy-order").addEventListener("click", function () {
       const text = els.fallbackText.value;
-      copyOrder(text).then(function (ok) {
-        if (!ok) ok = legacyCopy(text);
-        if (!ok) return;
-        els.copyFallback.hidden = true;
-        finishSend(pendingChatUrl);
-      });
+      if (!copyNow(text) && !legacyCopy(text)) return;
+      els.copyFallback.hidden = true;
+      finishSend(pendingChatUrl);
     });
     window.addEventListener("hashchange", showCheckoutStep);
   }
