@@ -1,8 +1,17 @@
-# Amoures Fleur Atelier flower catalogue
+# Amoures Fleur Atelier
 
-A small static catalogue for [Amoures Fleur Atelier](https://jaschafate-glitch.github.io/amoures-fleur-catalogue/), an online flower shop in Valencia City, Bukidnon. Customers open it from the shop’s Facebook Page or Instagram. There is no cart, checkout, or login.
+A small static site for Amoures Fleur Atelier, an online flower shop in Valencia City, Bukidnon. Customers open it from the shop’s Facebook Page or Instagram. There is no cart, checkout, or login.
 
-Prices, sizes, descriptions, and photos come from the shop’s flower catalogue. Nothing here is a guessed product or price.
+Prices, sizes, descriptions, and bouquet photos come from the shop’s flower catalogue. Nothing here is a guessed product or price.
+
+## Pages
+
+- `index.html` — welcome page
+- `shop.html` — flower catalogue, with size and price filters
+- `bloom.html` — Bloom Atelier (details coming soon)
+- `classes.html` — Private Hobby Classes (details coming soon)
+
+Links are relative, so the site keeps working if the repository moves to another GitHub account. GitHub Pages should deploy from the `main` branch, folder `/` (root). The public address follows whichever account owns the repository.
 
 ## Edit a price
 
@@ -20,11 +29,13 @@ Open [`catalogue.json`](catalogue.json). Each bouquet has a `price_php` number. 
 
 The price slider uses the prices in this file, so a new amount shows up on its own. Keep `description` text as it is written in the catalogue (the mini basket line includes “+. ” on purpose).
 
-Photos live in `images/products/`. The page takes the file name from `image` and always loads the `.jpg`, even if the JSON still says `.png`.
+Photos live in `images/products/`. The shop page takes the file name from `image` and always loads the `.jpg`, even if the JSON still says `.png`.
+
+The welcome page logo is [`assets/logo.png`](assets/logo.png). The same file is used, smaller, at the top of the other pages. Replace that file to swap the logo.
 
 ## Shop notes
 
-These lines are fixed in [`index.html`](index.html). They are shop notes, not bouquet prices:
+These lines are fixed in [`shop.html`](shop.html). They are shop notes, not bouquet prices:
 
 - Prices may vary based on available flowers.
 - Add ₱20 for a card message.
@@ -40,22 +51,6 @@ From this folder:
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/`. Opening `index.html` as a file will not load `catalogue.json`.
+Open the site root. The catalogue loads `catalogue.json`, so open the site through that server rather than as a file.
 
-There is no build step. GitHub Pages serves these files as they are. `.nojekyll` is here so Jekyll does not rewrite the site.
-
-## GitHub Pages
-
-The site is meant to be published at:
-
-https://jaschafate-glitch.github.io/amoures-fleur-catalogue/
-
-In the repository on GitHub:
-
-1. Open **Settings**.
-2. Open **Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Set the branch to **main** and the folder to **/ (root)**.
-5. Save.
-
-The first publish can take a minute. After that, edits on `main` update the same address.
+There is no build step. `.nojekyll` is here so Jekyll does not rewrite the site.
