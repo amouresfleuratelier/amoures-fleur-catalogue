@@ -35,7 +35,13 @@
     </div>
   </header>
 
-  <div class="filters">
+  <div id="category-bar" class="page category-bar" hidden>
+    <button type="button" id="back-categories" class="category-back">Back to categories</button>
+    <h2 id="category-heading" class="category-heading"></h2>
+    <p id="category-sub" class="category-sub" hidden></p>
+  </div>
+
+  <div class="filters" id="filters" hidden>
     <div class="page filters__inner">
       <div class="filter-block">
         <p class="filter-label" id="size-label">Size</p>
@@ -72,13 +78,20 @@
     </div>
   </div>
 
-  <main class="page" id="main">
-    <div class="results-bar">
-      <p id="count" aria-live="polite">Loading the catalogue…</p>
-      <button type="button" id="clear" hidden>Clear filters</button>
+  <main id="main">
+    <section id="categories" class="page categories" aria-label="Choose a bouquet category">
+      <p class="category-loading">Loading the catalogue…</p>
+    </section>
+    <div id="catalogue-view" hidden>
+      <div class="page">
+        <div class="results-bar">
+          <p id="count" aria-live="polite">Loading the catalogue…</p>
+          <button type="button" id="clear" hidden>Clear filters</button>
+        </div>
+        <div id="grid" class="grid"></div>
+        <section id="wrapper" class="wrapper" hidden></section>
+      </div>
     </div>
-    <div id="grid" class="grid"></div>
-    <section id="wrapper" class="wrapper" hidden></section>
   </main>
 
   <footer class="site-footer">
