@@ -535,10 +535,14 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
         list.push({ name: color.name, order: "", color: color.id });
       });
     }
-    const kraft = group === "thumbelina"
-      ? list.findIndex(function (color) { return /kraft/i.test(color.name); })
-      : -1;
-    const preferred = kraft === -1 ? 0 : kraft;
+    let preferred = 0;
+    if (group === "thumbelina") {
+      const kraft = list.findIndex(function (color) { return /kraft/i.test(color.name); });
+      if (kraft !== -1) preferred = kraft;
+    } else if (group === "regular") {
+      const white = list.findIndex(function (color) { return /white/i.test(color.name); });
+      if (white !== -1) preferred = white;
+    }
     list.forEach(function (color, index) {
       color.preferred = index === preferred;
     });
