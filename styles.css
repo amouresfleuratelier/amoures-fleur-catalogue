@@ -552,12 +552,79 @@ h1::after {
   object-fit: cover;
 }
 
+.card__open {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .card__body {
   display: flex;
   flex-direction: column;
   flex: 1;
   gap: 0.28rem;
-  padding: 0.7rem 0.72rem 0.8rem;
+  padding: 0.7rem 0.72rem 0.45rem;
+}
+
+.card__buy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0 0.65rem 0.7rem;
+}
+
+.card__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.card__wrap span {
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card__wrap select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.25rem 1.5rem 0.25rem 0.55rem;
+  border: 1px solid rgba(138, 61, 77, 0.3);
+  border-radius: 999px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236f3140' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 0.5rem center / 10px 7px;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  appearance: none;
+}
+
+.card__add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rose-deep);
+  color: #fff7f8;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
 }
 
 .card__name {
