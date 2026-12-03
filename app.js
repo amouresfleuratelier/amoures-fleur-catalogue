@@ -395,6 +395,7 @@
     } else {
       els.count.textContent = "Showing " + list.length + " of " + total;
     }
+    renderWrapper();
     renderChips();
     paintRange();
     requestAnimationFrame(paintRange);
@@ -412,13 +413,16 @@
     els.grid.replaceChildren(fragment);
   }
 
+  const REGULAR_WRAPPER_COLORS = [
+    { id: "red", name: "Red" },
+    { id: "black", name: "Black" },
+    { id: "yellow", name: "Yellow" },
+    { id: "purple", name: "Purple" }
+  ];
+
   function renderWrapper() {
-    const wrapper = state.data.wrapper_options;
-    if (!wrapper) return;
-    const specs = wrapper.roll_specs || {};
-    const specText = [];
-    if (specs.length) specText.push(specs.length + " long");
-    if (specs.width) specText.push(specs.width + " wide");
+    const wrapper = state.data && state.data.wrapper_options;
+    if (!wrapper || !state.category) return;
 
     const list = el("ul", { class: "swatches" });
     (wrapper.colors || []).forEach(function (color) {
@@ -427,14 +431,19 @@
         el("span", {}, [color.appearance || ""])
       ]));
     });
-
-    const children = [el("h2", {}, [wrapper.title || "Pick your wrapper color"])];
-    if (specText.length) {
-      children.push(el("p", { class: "wrapper__specs" }, ["Each roll: " + specText.join(", ") + "."]));
+    if (state.category === "regular") {
+      REGULAR_WRAPPER_COLORS.forEach(function (color) {
+        list.append(el("li", { class: "swatch", "data-color": color.id }, [
+          el("span", { class: "swatch__chip", "aria-hidden": "true" }),
+          el("span", {}, [color.name])
+        ]));
+      });
     }
-    children.push(list);
-    if (wrapper.notes) children.push(el("p", { class: "wrapper__notes" }, [wrapper.notes]));
-    els.wrapper.replaceChildren.apply(els.wrapper, children);
+
+    els.wrapper.replaceChildren(
+      el("h2", {}, [wrapper.title || "Pick your wrapper color"]),
+      list
+    );
     els.wrapper.hidden = false;
   }
 

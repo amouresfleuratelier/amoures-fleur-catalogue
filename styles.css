@@ -637,13 +637,6 @@ h1::after {
   font-size: 1.7rem;
 }
 
-.wrapper__specs,
-.wrapper__notes {
-  margin: 0.35rem 0 0;
-  color: var(--ink-soft);
-  font-size: 0.9rem;
-}
-
 .swatches {
   display: grid;
   grid-template-columns: 1fr;
@@ -673,6 +666,10 @@ h1::after {
 .swatch[data-order="3"] .swatch__chip { background: #738060; }
 .swatch[data-order="4"] .swatch__chip { background: #f7f3ec; }
 .swatch[data-order="5"] .swatch__chip { background: #e4377a; }
+.swatch[data-color="red"] .swatch__chip { background: #d1272d; }
+.swatch[data-color="black"] .swatch__chip { background: #1b1b1b; }
+.swatch[data-color="yellow"] .swatch__chip { background: #f0c400; }
+.swatch[data-color="purple"] .swatch__chip { background: #6d35b0; }
 
 .site-footer {
   padding: 1.6rem 0 calc(1.6rem + env(safe-area-inset-bottom));
