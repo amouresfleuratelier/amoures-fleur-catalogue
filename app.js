@@ -304,11 +304,13 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     const buy = [];
     if (wrappers.length) {
       select = el("select", { "aria-label": "Wrapper color" });
-      wrappers.forEach(function (color, index) {
+      wrappers.forEach(function (color) {
         const option = el("option", { value: color.name }, [color.name]);
-        if (index === 0) option.selected = true;
+        if (color.preferred) option.selected = true;
         select.append(option);
       });
+      const preferred = wrappers.filter(function (color) { return color.preferred; })[0];
+      if (preferred) select.value = preferred.name;
       buy.push(el("label", { class: "card__wrap" }, [
         el("span", {}, ["Wrapper"]),
         select
@@ -533,6 +535,13 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
         list.push({ name: color.name, order: "", color: color.id });
       });
     }
+    const kraft = group === "thumbelina"
+      ? list.findIndex(function (color) { return /kraft/i.test(color.name); })
+      : -1;
+    const preferred = kraft === -1 ? 0 : kraft;
+    list.forEach(function (color, index) {
+      color.preferred = index === preferred;
+    });
     return list;
   }
 
@@ -567,16 +576,16 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     const wrappers = wrapperChoices(product);
     if (wrappers.length) {
       const picks = el("div", { class: "swatches pick", role: "radiogroup", "aria-label": "Wrapper color" });
-      wrappers.forEach(function (color, index) {
+      wrappers.forEach(function (color) {
         const input = el("input", { type: "radio", name: "wrapper-color", value: color.name });
-        if (index === 0) input.checked = true;
+        if (color.preferred) input.checked = true;
         input.addEventListener("change", function () {
           picks.querySelectorAll(".swatch").forEach(function (node) {
             node.classList.toggle("is-selected", node.contains(input) && input.checked);
           });
         });
         const choice = el("label", {
-          class: "swatch" + (index === 0 ? " is-selected" : ""),
+          class: "swatch" + (color.preferred ? " is-selected" : ""),
           "data-order": color.order || null,
           "data-color": color.color || null
         }, [
