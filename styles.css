@@ -855,11 +855,6 @@ h1::after {
   }
 }
 
-body.home {
-  background: #f6d0d7;
-  overflow-x: clip;
-}
-
 .welcome {
   position: relative;
   isolation: isolate;
@@ -870,11 +865,6 @@ body.home {
   justify-content: center;
   padding: calc(1.75rem + env(safe-area-inset-top)) 1.25rem calc(2rem + env(safe-area-inset-bottom));
   text-align: center;
-  background-color: #f6d0d7;
-  background-image: url("assets/bouquet-bg.jpg");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
 }
 
 .welcome::before {
@@ -883,7 +873,11 @@ body.home {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: rgba(246, 208, 215, 0.58);
+  background-image: url("assets/pink-bouquet-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  opacity: 0.3;
 }
 
 .welcome > * {
@@ -898,19 +892,10 @@ body.home {
 .welcome__brand {
   position: relative;
   z-index: 1;
-}
-
-.welcome__brand::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  top: 46%;
-  width: min(26rem, calc(100vw - 1.5rem));
-  height: 118%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(255, 248, 249, 0.9) 0%, rgba(253, 241, 244, 0.68) 46%, rgba(253, 241, 244, 0) 74%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .welcome h1::after,
@@ -924,7 +909,7 @@ body.home {
 }
 
 .tagline {
-  margin: 0.9rem 0 0;
+  margin: 0.9rem auto 0;
   max-width: 16rem;
   color: var(--rose-deep);
   font-family: var(--serif);
@@ -932,7 +917,7 @@ body.home {
   font-style: italic;
   font-weight: 500;
   line-height: 1.25;
-  text-shadow: 0 0 14px rgba(255, 248, 249, 0.95), 0 1px 0 rgba(255, 248, 249, 0.8);
+  text-align: center;
 }
 
 .doors {
