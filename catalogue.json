@@ -6,7 +6,7 @@
   },
   "size_guide": {
     "title": "Bouquet Size Guide",
-    "tagline": "From a sweet gesture to a grand statement— find the right scale for your moment.",
+    "tagline": "Love, arranged to last forever.",
     "sizes": [
       {
         "name": "Mini",
@@ -33,11 +33,6 @@
   },
   "wrapper_options": {
     "title": "Pick your wrapper color",
-    "roll_specs": {
-      "length": "4 yard (≈3.6m)",
-      "width": "48 cm",
-      "source": "Printed on each swatch (Long 4 yard ≈3.6m, Wide 48 cm)."
-    },
     "colors": [
       {
         "order": 1,
@@ -59,8 +54,7 @@
         "order": 5,
         "appearance": "bright / hot pink"
       }
-    ],
-    "notes": "Color names are not written in the catalogue; only photos and the 4-yard / 48 cm specs are shown. Appearance labels above are descriptive only."
+    ]
   },
   "products": [
     {
