@@ -114,5 +114,22 @@
     <div id="detail"></div>
   </dialog>
   <div id="backdrop" class="backdrop" hidden></div>
+
+  <dialog id="size-guide" class="size-guide" aria-labelledby="size-guide-title">
+    <div class="size-guide__bar">
+      <h2 id="size-guide-title" class="size-guide__title">Bouquet Size Guide</h2>
+      <button type="button" class="sheet__close" data-close-size-guide aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="size-guide__stage" id="size-guide-stage">
+      <button type="button" class="size-guide__zoom" id="size-guide-zoom" aria-pressed="false">
+        <img class="size-guide__img" src="assets/size-guide.png" alt="Bouquet Size Guide. Illustrated figures holding Mini (S), Medium (M), Large (L), and Extra Large (XL) bouquets." width="1400" height="1153">
+      </button>
+    </div>
+    <p class="size-guide__hint" id="size-guide-hint">Tap the picture to zoom.</p>
+  </dialog>
 </body>
 </html>
