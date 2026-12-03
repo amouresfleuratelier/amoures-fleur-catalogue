@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fdf1f4">
+  <meta name="description" content="Review your Amoures Fleur Atelier cart and send your order.">
+  <title>Your order · Amoures Fleur Atelier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%23fdf1f4' width='64' height='64' rx='14'/%3E%3Cg fill='none' stroke='%23d15068' stroke-width='2'%3E%3Cellipse cx='32' cy='16' rx='6' ry='10'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='10' transform='rotate(72 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='10' transform='rotate(144 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='10' transform='rotate(216 32 32)'/%3E%3Cellipse cx='32' cy='16' rx='6' ry='10' transform='rotate(288 32 32)'/%3E%3Ccircle cx='32' cy='32' r='3.5'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="checkout">
+  <header class="site-header">
+    <div class="page">
+      <a class="checkout-back" href="shop.html">‹ Back to shop</a>
+      <a class="brand" href="index.html">
+        <img class="brand__logo" src="assets/logo.png" alt="Amoures Fleur Atelier" width="1200" height="411">
+      </a>
+      <h1>Your order</h1>
+    </div>
+  </header>
+
+  <main class="page checkout-page" id="main">
+    <section id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Cart</h2>
+      <p id="cart-empty" class="cart-empty" hidden>Your cart is empty.</p>
+      <div id="cart-items"></div>
+      <p class="cart__subtotal">Subtotal <strong id="cart-subtotal">₱0</strong></p>
+      <button type="button" id="cart-checkout" class="add-cart">Checkout</button>
+    </section>
+
+    <section id="order" aria-labelledby="checkout-title">
+      <h2 id="checkout-title">Order</h2>
+      <form id="order-form">
+        <label class="field">
+          <span>Name</span>
+          <input name="customer" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span>Contact Number</span>
+          <input name="contact" type="tel" inputmode="tel" autocomplete="tel" required>
+        </label>
+        <fieldset class="choice">
+          <legend>Date and time of pick-up</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>Date</span>
+              <input name="date" type="date" required>
+            </label>
+            <label class="field">
+              <span>Time</span>
+              <input name="time" type="time" required>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Meet up at Cakeboom or Third-party rider delivery?</legend>
+          <label class="choice__option"><input type="radio" name="meetup" value="cakeboom" required> Meet up at Cakeboom</label>
+          <label class="choice__option"><input type="radio" name="meetup" value="rider"> Third-party rider delivery</label>
+        </fieldset>
+        <div id="delivery-fields" hidden>
+          <label class="field">
+            <span>Delivery location / address</span>
+            <textarea name="address" rows="3"></textarea>
+          </label>
+          <p class="field-note">delivery fee will be confirmed by us</p>
+        </div>
+        <fieldset class="choice">
+          <legend>Mode of payment</legend>
+          <label class="choice__option"><input type="radio" name="payment" value="GCash" required> GCash</label>
+          <label class="choice__option"><input type="radio" name="payment" value="Bank transfer"> Bank transfer</label>
+          <label class="choice__option"><input type="radio" name="payment" value="Cash on meet-up"> Cash on meet-up</label>
+          <label class="choice__option"><input type="radio" name="payment" value="Cash on delivery"> Cash on delivery</label>
+        </fieldset>
+        <label class="field">
+          <span>Card message (add ₱20)</span>
+          <textarea name="card" rows="2"></textarea>
+        </label>
+        <label class="field">
+          <span>Notes/Specifications</span>
+          <textarea name="notes" rows="3"></textarea>
+        </label>
+        <section class="order-preview" aria-label="Order summary">
+          <h3>Bouquet design</h3>
+          <pre id="bouquet-design"></pre>
+          <p class="order-worth">Worth: <strong id="order-worth">₱0</strong></p>
+        </section>
+        <button type="submit" class="add-cart">Continue</button>
+      </form>
+      <div id="send-panel" hidden>
+        <button type="button" id="send-back" class="category-back">Back to the form</button>
+        <h3 class="send-title">Send your order</h3>
+        <pre id="order-plain" class="order-plain"></pre>
+        <div id="copy-fallback" class="copy-fallback" hidden>
+          <textarea id="order-fallback-text" readonly></textarea>
+          <button type="button" id="copy-order" class="category-back">Copy</button>
+        </div>
+        <aside class="note-callout">
+          <span class="note-callout__icon" aria-hidden="true">✿</span>
+          <p>Please note: your bouquet may not look exactly like the sample photo, as it depends on the flowers available on hand. We'll send you a photo of your finished bouquet in the chat before delivery or pick-up.</p>
+        </aside>
+        <div id="send-actions" class="send-actions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page">
+      <p class="footer__name">Amoures Fleur Atelier</p>
+      <p>Valencia City, Bukidnon</p>
+      <p class="footer__home"><a href="shop.html">Back to shop</a></p>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

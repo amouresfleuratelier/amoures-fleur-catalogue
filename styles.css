@@ -1413,13 +1413,50 @@ h1::after {
   z-index: 20;
   right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
   width: 3.6rem;
   height: 3.6rem;
   border: 0;
   border-radius: 50%;
   background: var(--rose);
   color: #fff7f8;
+  text-decoration: none;
   box-shadow: 0 10px 24px rgba(163, 59, 80, 0.28);
+}
+
+.cart-toggle:hover,
+.cart-toggle:focus-visible {
+  color: #fff7f8;
+}
+
+.checkout-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0 0 0.85rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(209, 80, 104, 0.4);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--rose-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.checkout-back:hover,
+.checkout-back:focus-visible {
+  background: var(--blush);
+  color: var(--rose-deep);
+}
+
+.checkout-page > section {
+  margin: 0 0 1.4rem;
+}
+
+.checkout-page > section > h2 {
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
 }
 
 .cart-toggle svg {
