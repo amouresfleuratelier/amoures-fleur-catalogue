@@ -293,13 +293,45 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
         el("span", { class: "price" }, [formatPrice(product.price_php)])
       ])
     ]);
-
-    return el("button", {
+    const open = el("button", {
       type: "button",
-      class: "card",
-      "data-id": product.id,
+      class: "card__open",
       onClick: function () { openProduct(product.id); }
     }, [frame, body]);
+
+    const wrappers = wrapperChoices(product);
+    let select = null;
+    const buy = [];
+    if (wrappers.length) {
+      select = el("select", { "aria-label": "Wrapper color" });
+      wrappers.forEach(function (color, index) {
+        const option = el("option", { value: color.name }, [color.name]);
+        if (index === 0) option.selected = true;
+        select.append(option);
+      });
+      buy.push(el("label", { class: "card__wrap" }, [
+        el("span", {}, ["Wrapper"]),
+        select
+      ]));
+    }
+    const add = el("button", {
+      type: "button",
+      class: "card__add",
+      onClick: function (event) {
+        event.stopPropagation();
+        addToCart(product, select ? select.value : "");
+        add.textContent = "Added to cart";
+        window.setTimeout(function () {
+          if (add.isConnected) add.textContent = "Add to cart";
+        }, 1200);
+      }
+    }, ["Add to cart"]);
+    buy.push(add);
+
+    return el("article", {
+      class: "card",
+      "data-id": product.id
+    }, [open, el("div", { class: "card__buy" }, buy)]);
   }
 
   function renderEmpty() {
@@ -661,7 +693,9 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     hideSheet();
     if (!id) return;
     const card = els.grid.querySelector('[data-id="' + id + '"]');
-    if (card) card.focus();
+    const opener = card && card.querySelector(".card__open");
+    if (opener) opener.focus();
+    else if (card) card.focus();
     else if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
 
@@ -883,11 +917,9 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   }
 
   function itemLine(item, price) {
-    const parts = [sizeLabel(item.size || "")];
-    if (item.wrapper) parts.push(item.wrapper);
-    parts.push("×" + item.qty);
-    parts.push(formatPrice(price));
-    return (item.name || "Bouquet") + " — " + parts.join(", ");
+    const name = item.qty + "x " + (item.name || "Bouquet");
+    const withWrapper = item.wrapper ? name + " (Wrapper: " + item.wrapper + ")" : name;
+    return withWrapper + ", " + sizeLabel(item.size || "") + ", " + formatPrice(price);
   }
 
   function designLines(total) {
