@@ -115,6 +115,115 @@
   </dialog>
   <div id="backdrop" class="backdrop" hidden></div>
 
+  <button type="button" id="cart-toggle" class="cart-toggle" aria-label="Open cart">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6.5 8h11l-.8 11.2a1 1 0 0 1-1 .8H8.3a1 1 0 0 1-1-.8L6.5 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M9 8V6.8a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span id="cart-count" class="cart-toggle__count">0</span>
+  </button>
+
+  <dialog id="cart" class="sheet cart-sheet" aria-labelledby="cart-title">
+    <div class="panel__head">
+      <h2 id="cart-title">Cart</h2>
+      <button type="button" class="sheet__close" data-close-cart aria-label="Close cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart__scroll">
+      <p id="cart-empty" class="cart-empty" hidden>Your cart is empty.</p>
+      <div id="cart-items"></div>
+    </div>
+    <div class="cart__foot">
+      <p class="cart__subtotal">Subtotal <strong id="cart-subtotal">₱0</strong></p>
+      <button type="button" id="cart-checkout" class="add-cart">Checkout</button>
+    </div>
+  </dialog>
+
+  <dialog id="checkout" class="sheet checkout-sheet" aria-labelledby="checkout-title">
+    <div class="panel__head">
+      <h2 id="checkout-title">Order</h2>
+      <button type="button" class="sheet__close" data-close-checkout aria-label="Close order form">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="checkout__scroll">
+      <form id="order-form">
+        <button type="button" id="checkout-back" class="category-back">Back to cart</button>
+        <label class="field">
+          <span>Name</span>
+          <input name="customer" autocomplete="name" required>
+        </label>
+        <label class="field">
+          <span>Contact Number</span>
+          <input name="contact" type="tel" inputmode="tel" autocomplete="tel" required>
+        </label>
+        <fieldset class="choice">
+          <legend>Date and time of pick-up</legend>
+          <div class="field-row">
+            <label class="field">
+              <span>Date</span>
+              <input name="date" type="date" required>
+            </label>
+            <label class="field">
+              <span>Time</span>
+              <input name="time" type="time" required>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Meet up at Cakeboom or Third-party rider delivery?</legend>
+          <label class="choice__option"><input type="radio" name="meetup" value="cakeboom" required> Meet up at Cakeboom</label>
+          <label class="choice__option"><input type="radio" name="meetup" value="rider"> Third-party rider delivery</label>
+        </fieldset>
+        <div id="delivery-fields" hidden>
+          <label class="field">
+            <span>Delivery location / address</span>
+            <textarea name="address" rows="3"></textarea>
+          </label>
+          <p class="field-note">delivery fee will be confirmed by us</p>
+        </div>
+        <fieldset class="choice">
+          <legend>Mode of payment</legend>
+          <label class="choice__option"><input type="radio" name="payment" value="GCash" required> GCash</label>
+          <label class="choice__option"><input type="radio" name="payment" value="Bank transfer"> Bank transfer</label>
+          <label class="choice__option"><input type="radio" name="payment" value="Cash on meet-up"> Cash on meet-up</label>
+          <label class="choice__option"><input type="radio" name="payment" value="Cash on delivery"> Cash on delivery</label>
+        </fieldset>
+        <label class="field">
+          <span>Card message (add ₱20)</span>
+          <textarea name="card" rows="2"></textarea>
+        </label>
+        <label class="field">
+          <span>Notes/Specifications</span>
+          <textarea name="notes" rows="3"></textarea>
+        </label>
+        <section class="order-preview" aria-label="Order summary">
+          <h3>Bouquet design</h3>
+          <pre id="bouquet-design"></pre>
+          <p class="order-worth">Worth: <strong id="order-worth">₱0</strong></p>
+          <p class="field-note">Availability depends on our current flower stock; we'll confirm your order in chat.</p>
+        </section>
+        <button type="submit" class="add-cart">Continue</button>
+      </form>
+      <div id="send-panel" hidden>
+        <button type="button" id="send-back" class="category-back">Back to the form</button>
+        <h3 class="send-title">Send your order</h3>
+        <pre id="order-plain" class="order-plain"></pre>
+        <div id="copy-fallback" class="copy-fallback" hidden>
+          <textarea id="order-fallback-text" readonly></textarea>
+          <button type="button" id="copy-order" class="category-back">Copy</button>
+        </div>
+        <div id="send-actions" class="send-actions"></div>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+
   <dialog id="size-guide" class="size-guide" aria-labelledby="size-guide-title">
     <div class="size-guide__bar">
       <h2 id="size-guide-title" class="size-guide__title">Bouquet Size Guide</h2>
