@@ -346,8 +346,18 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     ]);
   }
 
+  const BOUQUET_NOTE = "Please note: your bouquet may not look exactly like the sample photo, as it depends on the flowers available on hand. We'll send you a photo of your finished bouquet in the chat before delivery or pick-up.";
+
+  function bouquetNote() {
+    return el("aside", { class: "note-callout" }, [
+      el("span", { class: "note-callout__icon", "aria-hidden": "true" }, ["✿"]),
+      el("p", {}, [BOUQUET_NOTE])
+    ]);
+  }
+
   function renderCategories() {
     const fragment = document.createDocumentFragment();
+    fragment.append(bouquetNote());
     fragment.append(el("button", {
       type: "button",
       class: "size-guide-open",
@@ -581,6 +591,7 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
         picks
       ]));
     }
+    body.append(bouquetNote());
     const addButton = el("button", {
       type: "button",
       class: "add-cart",
