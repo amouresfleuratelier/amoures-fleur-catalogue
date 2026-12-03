@@ -1,0 +1,340 @@
+{
+  "shop": {
+    "name": "Amoures Fleur Atelier",
+    "location": "Valencia City, Bukidnon",
+    "catalogue_title": "Amoures Fleur Atelier Flower Catalogue"
+  },
+  "size_guide": {
+    "title": "Bouquet Size Guide",
+    "tagline": "From a sweet gesture to a grand statement— find the right scale for your moment.",
+    "sizes": [
+      {
+        "name": "Mini",
+        "code": "S",
+        "dimensions": null
+      },
+      {
+        "name": "Medium",
+        "code": "M",
+        "dimensions": null
+      },
+      {
+        "name": "Large",
+        "code": "L",
+        "dimensions": null
+      },
+      {
+        "name": "Extra Large",
+        "code": "XL",
+        "dimensions": null
+      }
+    ],
+    "notes": "The catalogue shows relative scale with illustrated figures holding sample bouquets. No measurements (cm/inches) are printed for bouquet sizes."
+  },
+  "wrapper_options": {
+    "title": "Pick your wrapper color",
+    "roll_specs": {
+      "length": "4 yard (≈3.6m)",
+      "width": "48 cm",
+      "source": "Printed on each swatch (Long 4 yard ≈3.6m, Wide 48 cm)."
+    },
+    "colors": [
+      {
+        "order": 1,
+        "appearance": "light/lavender pink"
+      },
+      {
+        "order": 2,
+        "appearance": "natural brown / kraft / burlap"
+      },
+      {
+        "order": 3,
+        "appearance": "olive / moss green"
+      },
+      {
+        "order": 4,
+        "appearance": "off-white / ivory"
+      },
+      {
+        "order": 5,
+        "appearance": "bright / hot pink"
+      }
+    ],
+    "notes": "Color names are not written in the catalogue; only photos and the 4-yard / 48 cm specs are shown. Appearance labels above are descriptive only."
+  },
+  "products": [
+    {
+      "id": "mini-thumbelina-with-gerbera-daisy",
+      "name": "Mini Thumbelina",
+      "description": "with Gerbera Daisy",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 450,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-thumbelina-with-gerbera-daisy.jpg"
+    },
+    {
+      "id": "mini-thumbelina-with-mini-sunflower",
+      "name": "Mini Thumbelina",
+      "description": "with Mini Sunflower",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 480,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-thumbelina-with-mini-sunflower.jpg"
+    },
+    {
+      "id": "mini-thumbelina-with-2-gerbera-daisies",
+      "name": "Mini Thumbelina",
+      "description": "with 2 Gerbera Daisies",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 530,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-thumbelina-with-2-gerbera-daisies.jpg"
+    },
+    {
+      "id": "mini-thumbelina-with-1-gerbera-daisy-1-mini-sunflower",
+      "name": "Mini Thumbelina",
+      "description": "with 1 Gerbera Daisy + 1 Mini Sunflower",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 560,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-thumbelina-with-1-gerbera-daisy-1-mini-sunflower.jpg"
+    },
+    {
+      "id": "mini-thumbelina-with-large-sunflower",
+      "name": "Mini Thumbelina",
+      "description": "with Large Sunflower",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 580,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-thumbelina-with-large-sunflower.jpg"
+    },
+    {
+      "id": "medium-thumbelina-with-1-gerbera-daisy",
+      "name": "Medium Thumbelina",
+      "description": "with 1 Gerbera Daisy",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Medium",
+      "price_php": 590,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/medium-thumbelina-with-1-gerbera-daisy.jpg"
+    },
+    {
+      "id": "medium-thumbelina-with-1-gerbera-daisy-1-large-sunflower",
+      "name": "Medium Thumbelina",
+      "description": "with 1 Gerbera Daisy + 1 Large Sunflower",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Medium",
+      "price_php": 650,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/medium-thumbelina-with-1-gerbera-daisy-1-large-sunflower.jpg"
+    },
+    {
+      "id": "medium-thumbelina-with-3-gerbera-daisies",
+      "name": "Medium Thumbelina",
+      "description": "with 3 Gerbera Daisies",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Medium",
+      "price_php": 680,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/medium-thumbelina-with-3-gerbera-daisies.jpg"
+    },
+    {
+      "id": "medium-thumbelina-with-1-gerbera-daisy-and-2-sunflowers",
+      "name": "Medium Thumbelina",
+      "description": "with 1 Gerbera Daisy and 2 Sunflowers",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Medium",
+      "price_php": 750,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/medium-thumbelina-with-1-gerbera-daisy-and-2-sunflowers.jpg"
+    },
+    {
+      "id": "semi-large-thumbelina-with-1-mini-sunflower-3-gerbera-daisies-roses-gypsophila",
+      "name": "Semi-Large Thumbelina",
+      "description": "with 1 Mini Sunflower, 3 Gerbera Daisies, Roses, Gypsophila",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Semi-Large",
+      "price_php": 1400,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": "add 500 to upgrade to Large",
+      "image": "images/products/semi-large-thumbelina-with-1-mini-sunflower-3-gerbera-daisies-roses-gypsophila.png"
+    },
+    {
+      "id": "semi-large-thumbelina-with-6-gerbera-daisies",
+      "name": "Semi-Large Thumbelina",
+      "description": "with 6 Gerbera Daisies",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Semi-Large",
+      "price_php": 1500,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": "add 500 to upgrade to Large",
+      "image": "images/products/semi-large-thumbelina-with-6-gerbera-daisies.jpg"
+    },
+    {
+      "id": "mini-thumbelina-with-2-lilies",
+      "name": "Mini Thumbelina",
+      "description": "with 2 Lilies",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 1500,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-thumbelina-with-2-lilies.jpg"
+    },
+    {
+      "id": "semi-large-bouquet-with-3-lilies",
+      "name": "Semi-Large Bouquet",
+      "description": "with 3 Lilies",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Semi-Large",
+      "price_php": 2200,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/semi-large-bouquet-with-3-lilies.jpg"
+    },
+    {
+      "id": "mini-bouquet-with-4-mini-sunflowers",
+      "name": "Mini Bouquet",
+      "description": "with 4 Mini Sunflowers",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 599,
+      "currency": "PHP",
+      "style": "with burlap wrapper",
+      "notes": null,
+      "image": "images/products/mini-bouquet-with-4-mini-sunflowers.jpg"
+    },
+    {
+      "id": "large-gerbera-bouquet-with-6-gerbera-daisies",
+      "name": "Large Gerbera Bouquet",
+      "description": "with 6 Gerbera Daisies",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Large",
+      "price_php": 1400,
+      "currency": "PHP",
+      "style": "with regular wrapper",
+      "notes": null,
+      "image": "images/products/large-gerbera-bouquet-with-6-gerbera-daisies.jpg"
+    },
+    {
+      "id": "large-thumbelina-with-6-gerbera-daisies-with-more-fillers",
+      "name": "Large Thumbelina",
+      "description": "with 6 Gerbera Daisies (with more fillers)",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Large",
+      "price_php": 1600,
+      "currency": "PHP",
+      "style": "with regular wrapper",
+      "notes": null,
+      "image": "images/products/large-thumbelina-with-6-gerbera-daisies-with-more-fillers.jpg"
+    },
+    {
+      "id": "large-bouquet-with-4-gerbera-daisies-roses",
+      "name": "Large Bouquet",
+      "description": "with 4 Gerbera Daisies + Roses",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Large",
+      "price_php": 2000,
+      "currency": "PHP",
+      "style": "with regular wrapper",
+      "notes": null,
+      "image": "images/products/large-bouquet-with-4-gerbera-daisies-roses.jpg"
+    },
+    {
+      "id": "extra-large-bouquet-with-4-gerbera-daisies-roses-with-more-fillers",
+      "name": "Extra Large Bouquet",
+      "description": "with 4 Gerbera Daisies + Roses (with more fillers)",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Extra Large",
+      "price_php": 2500,
+      "currency": "PHP",
+      "style": "with regular wrapper",
+      "notes": null,
+      "image": "images/products/extra-large-bouquet-with-4-gerbera-daisies-roses-with-more-fillers.jpg"
+    },
+    {
+      "id": "extra-large-bouquet-with-5-gerbera-daisies-roses-with-more-fillers",
+      "name": "Extra Large Bouquet",
+      "description": "with 5 Gerbera Daisies + Roses (with more fillers)",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Extra Large",
+      "price_php": 3000,
+      "currency": "PHP",
+      "style": "with regular wrapper",
+      "notes": null,
+      "image": "images/products/extra-large-bouquet-with-5-gerbera-daisies-roses-with-more-fillers.jpg"
+    },
+    {
+      "id": "mini-flower-basket-with-1-daisy-6-mini-roses",
+      "name": "Mini Flower Basket",
+      "description": "with 1 Daisy +. 6 mini Roses",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 320,
+      "currency": "PHP",
+      "style": "in mini basket",
+      "notes": null,
+      "image": "images/products/mini-flower-basket-with-1-daisy-6-mini-roses.jpg"
+    },
+    {
+      "id": "mini-thumbelina-with-mini-sunflower-daisy",
+      "name": "Mini Thumbelina",
+      "description": "with Mini Sunflower/Daisy",
+      "category": "fresh",
+      "category_label": "fresh flowers",
+      "size": "Mini",
+      "price_php": 450,
+      "currency": "PHP",
+      "style": "in mini basket",
+      "notes": null,
+      "image": "images/products/mini-thumbelina-with-mini-sunflower-daisy.jpg"
+    }
+  ]
+}
