@@ -1151,19 +1151,6 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     if (!opened) window.location.href = url;
   }
 
-  function isMobileOS() {
-    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
-  }
-
-  function inAppBrowser() {
-    const ua = navigator.userAgent || "";
-    return ua.indexOf("Instagram") !== -1 ||
-      ua.indexOf("FBAN") !== -1 ||
-      ua.indexOf("FBAV") !== -1 ||
-      ua.indexOf("FB_IAB") !== -1 ||
-      ua.indexOf("Messenger") !== -1;
-  }
-
   function copyNow(text) {
     const area = document.createElement("textarea");
     area.value = text;
@@ -1188,18 +1175,9 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     return ok;
   }
 
-  function goToChat(url) {
-    const messenger = url.indexOf("https://m.me/") === 0;
-    if (messenger && (isMobileOS() || inAppBrowser())) {
-      window.location.href = url;
-      return;
-    }
-    openChat(url);
-  }
-
   function finishSend(url) {
     showToast("Order copied! Just paste it in the chat and send 💐");
-    goToChat(url);
+    openChat(url);
   }
 
   function renderSendActions() {
@@ -1218,7 +1196,21 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
 
   function beginSend(kind) {
     const text = els.orderPlain.textContent;
-    pendingChatUrl = kind === "messenger" ? messengerLink(text) : instagramLink();
+    if (kind === "messenger") {
+      pendingChatUrl = "";
+      window.open("https://m.me/" + MESSENGER_PAGE + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+      const copied = copyNow(text) || legacyCopy(text);
+      if (copied) {
+        els.copyFallback.hidden = true;
+        showToast("Order copied! Just paste it in the chat and send 💐");
+      } else {
+        els.copyFallback.hidden = false;
+        els.fallbackText.value = text;
+        showToast("Paste this in Messenger if it doesn't appear.");
+      }
+      return;
+    }
+    pendingChatUrl = instagramLink();
     const copied = copyNow(text) || legacyCopy(text);
     if (!copied) {
       els.copyFallback.hidden = false;
@@ -1319,7 +1311,8 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
       const text = els.fallbackText.value;
       if (!copyNow(text) && !legacyCopy(text)) return;
       els.copyFallback.hidden = true;
-      finishSend(pendingChatUrl);
+      if (pendingChatUrl) finishSend(pendingChatUrl);
+      else showToast("Order copied! Just paste it in the chat and send 💐");
     });
     window.addEventListener("hashchange", showCheckoutStep);
   }
