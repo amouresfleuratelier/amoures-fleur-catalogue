@@ -947,18 +947,14 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     els.cartToggle.setAttribute("aria-label", label);
   }
 
-  function itemLine(item, price) {
+  function itemLine(item) {
     const name = item.qty + "x " + (item.name || "Bouquet");
-    const withWrapper = item.wrapper ? name + " (Wrapper: " + item.wrapper + ")" : name;
-    return withWrapper + ", " + sizeLabel(item.size || "") + ", " + formatPrice(price);
+    if (item.wrapper) return name + " (Wrapper: " + item.wrapper + ")";
+    return name;
   }
 
-  function designLines(total) {
-    const lines = cart.map(function (item) {
-      return itemLine(item, unitPrice(item) * item.qty);
-    });
-    lines.push("Total: " + formatPrice(total));
-    return lines;
+  function designLines() {
+    return cart.map(itemLine);
   }
 
   function oneLine(value) {
@@ -997,40 +993,15 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     return "https://ig.me/m/" + encodeURIComponent(INSTAGRAM_USERNAME);
   }
 
-  function shortWrapper(name) {
-    const value = String(name || "");
-    if (/kraft/i.test(value)) return "Kraft";
-    if (/white|ivory/i.test(value)) return "White";
-    if (/hot pink/i.test(value)) return "Hot pink";
-    if (/pink/i.test(value)) return "Pink";
-    if (/olive|moss|green/i.test(value)) return "Green";
-    return value;
-  }
-
-  function messengerPrefill() {
-    const fields = els.orderForm.elements;
-    const items = cart.map(function (item) {
-      let bit = item.qty + "x " + (item.name || "Bouquet");
-      if (item.wrapper) bit += " (" + shortWrapper(item.wrapper) + ")";
-      bit += " " + formatPrice(unitPrice(item) * item.qty);
-      return bit;
-    });
-    const meet = fields.meetup.value === "rider" ? "Rider" : "Meet-up";
-    return "Hi Amoures! I'd like to order: " + items.join(", ") +
-      ". Total " + formatPrice(orderTotal()) +
-      ". Name: " + oneLine(fields.customer.value) +
-      ", Date: " + fields.date.value +
-      ", Time: " + fields.time.value +
-      ", " + meet + ".";
-  }
-
   function buildOrderText() {
     const fields = els.orderForm.elements;
     const total = orderTotal();
     const meetup = fields.meetup.value === "rider"
       ? "Third-party rider delivery: " + oneLine(fields.address.value)
       : "Meet up at Cakeboom";
-    const design = designLines(total);
+    const items = designLines();
+    const bouquet = ["Bouquet design: " + (items[0] || "")];
+    if (items.length > 1) bouquet.push(items.slice(1).join("\n"));
     return [
       "Name: " + oneLine(fields.customer.value),
       "Contact Number: " + oneLine(fields.contact.value),
@@ -1038,9 +1009,8 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
       "Meet up at Cakeboom or Third-party rider delivery?: " + meetup,
       "Mode of payment: " + oneLine(fields.payment.value),
       "",
-      "Bouquet design: " + design[0],
-      design.slice(1).join("\n"),
-      formatPrice(total),
+      bouquet.join("\n"),
+      "Total: " + formatPrice(total),
       "Card message (add ₱20): " + oneLine(fields.card.value),
       "Notes/Specifications: " + oneLine(fields.notes.value)
     ].join("\n");
@@ -1072,7 +1042,7 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
 
   function renderOrderPreview() {
     const total = orderTotal();
-    const lines = designLines(total);
+    const lines = designLines();
     els.bouquetDesign.textContent = lines.join("\n");
     els.orderWorth.textContent = formatPrice(total);
   }
@@ -1224,7 +1194,7 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   function beginSend(kind) {
     const text = els.orderPlain.textContent;
     if (kind === "messenger") {
-      window.open("https://m.me/" + MESSENGER_PAGE + "?text=" + encodeURIComponent(messengerPrefill()), "_blank", "noopener,noreferrer");
+      window.open("https://m.me/" + MESSENGER_PAGE + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
       pendingChatUrl = "";
       const copied = copyNow(text) || legacyCopy(text);
       if (copied) {
