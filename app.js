@@ -997,6 +997,33 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
     return "https://ig.me/m/" + encodeURIComponent(INSTAGRAM_USERNAME);
   }
 
+  function shortWrapper(name) {
+    const value = String(name || "");
+    if (/kraft/i.test(value)) return "Kraft";
+    if (/white|ivory/i.test(value)) return "White";
+    if (/hot pink/i.test(value)) return "Hot pink";
+    if (/pink/i.test(value)) return "Pink";
+    if (/olive|moss|green/i.test(value)) return "Green";
+    return value;
+  }
+
+  function messengerPrefill() {
+    const fields = els.orderForm.elements;
+    const items = cart.map(function (item) {
+      let bit = item.qty + "x " + (item.name || "Bouquet");
+      if (item.wrapper) bit += " (" + shortWrapper(item.wrapper) + ")";
+      bit += " " + formatPrice(unitPrice(item) * item.qty);
+      return bit;
+    });
+    const meet = fields.meetup.value === "rider" ? "Rider" : "Meet-up";
+    return "Hi Amoures! I'd like to order: " + items.join(", ") +
+      ". Total " + formatPrice(orderTotal()) +
+      ". Name: " + oneLine(fields.customer.value) +
+      ", Date: " + fields.date.value +
+      ", Time: " + fields.time.value +
+      ", " + meet + ".";
+  }
+
   function buildOrderText() {
     const fields = els.orderForm.elements;
     const total = orderTotal();
@@ -1197,8 +1224,8 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   function beginSend(kind) {
     const text = els.orderPlain.textContent;
     if (kind === "messenger") {
+      window.open("https://m.me/" + MESSENGER_PAGE + "?text=" + encodeURIComponent(messengerPrefill()), "_blank", "noopener,noreferrer");
       pendingChatUrl = "";
-      window.open("https://m.me/" + MESSENGER_PAGE + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
       const copied = copyNow(text) || legacyCopy(text);
       if (copied) {
         els.copyFallback.hidden = true;
