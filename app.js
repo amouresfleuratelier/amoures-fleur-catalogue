@@ -1173,7 +1173,7 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
   }
 
   function finishSend(url) {
-    showToast("Order copied! Don't forget to PASTE imong order diri sa chat 😊");
+    showToast("Order copied! Don't forget to PASTE imong order sa chat box 😊");
     openChat(url);
   }
 
@@ -1199,7 +1199,7 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
       const copied = copyNow(text) || legacyCopy(text);
       if (copied) {
         els.copyFallback.hidden = true;
-        showToast("Order copied! Don't forget to PASTE imong order diri sa chat 😊");
+        showToast("Order copied! Don't forget to PASTE imong order sa chat box 😊");
       } else {
         els.copyFallback.hidden = false;
         els.fallbackText.value = text;
@@ -1309,7 +1309,7 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
       if (!copyNow(text) && !legacyCopy(text)) return;
       els.copyFallback.hidden = true;
       if (pendingChatUrl) finishSend(pendingChatUrl);
-      else showToast("Order copied! Don't forget to PASTE imong order diri sa chat 😊");
+      else showToast("Order copied! Don't forget to PASTE imong order sa chat box 😊");
     });
     window.addEventListener("hashchange", showCheckoutStep);
   }
