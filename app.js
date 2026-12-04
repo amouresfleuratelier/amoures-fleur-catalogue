@@ -1013,7 +1013,7 @@ var INSTAGRAM_USERNAME = "amouresfleur.ph";
       "",
       "Bouquet design: " + design[0],
       design.slice(1).join("\n"),
-      "Worth: " + formatPrice(total),
+      formatPrice(total),
       "Card message (add ₱20): " + oneLine(fields.card.value),
       "Notes/Specifications: " + oneLine(fields.notes.value)
     ].join("\n");
